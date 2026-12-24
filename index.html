@@ -3,78 +3,157 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gemini Najeeb | Najeeb AI & Dashboard</title>
+    <title>نجيب عارف المقرمي | Najeeb Aref Al-Maqrami - الموقع الرسمي</title>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
-        body { background: #0d1117; color: #c9d1d9; line-height: 1.7; }
-        .hero { background: linear-gradient(135deg, #161b22 0%, #1f242c 100%); border-bottom: 1px solid #30363d; padding: 90px 20px; text-align: center; }
-        .hero h1 { font-size: 3rem; color: #58a6ff; margin-bottom: 15px; font-weight: 900; }
-        .hero p { font-size: 1.25rem; color: #8b949e; max-width: 700px; margin: 0 auto 30px auto; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; scroll-behavior: smooth; }
+        body { background: #0d1117; color: #c9d1d9; line-height: 1.8; }
+        
+        /* Navbar */
+        nav { background: #161b22; border-bottom: 1px solid #30363d; position: sticky; top: 0; z-index: 1000; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+        .logo { font-size: 1.5rem; font-weight: 900; color: #58a6ff; text-decoration: none; }
+        .nav-links { display: flex; gap: 20px; list-style: none; flex-wrap: wrap; }
+        .nav-links a { color: #8b949e; text-decoration: none; font-weight: 600; transition: color 0.2s; }
+        .nav-links a:hover { color: #58a6ff; }
+
+        /* Hero */
+        .hero { background: linear-gradient(135deg, #161b22 0%, #0d1117 100%); border-bottom: 1px solid #30363d; padding: 100px 20px; text-align: center; }
+        .hero h1 { font-size: 3.2rem; color: #f0f6fc; margin-bottom: 10px; font-weight: 900; }
+        .hero h2 { font-size: 1.8rem; color: #58a6ff; margin-bottom: 20px; font-weight: 700; }
+        .hero p { font-size: 1.2rem; color: #8b949e; max-width: 800px; margin: 0 auto 30px auto; }
         .hero-btns { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; }
+        
         .btn-primary { background: #238636; color: #fff; padding: 12px 28px; border-radius: 6px; text-decoration: none; font-weight: 700; transition: background 0.2s; display: inline-block; }
         .btn-primary:hover { background: #2ea043; }
         .btn-secondary { background: #21262d; color: #c9d1d9; border: 1px solid #30363d; padding: 12px 28px; border-radius: 6px; text-decoration: none; font-weight: 700; transition: background 0.2s; display: inline-block; }
         .btn-secondary:hover { background: #30363d; }
-        .container { max-width: 1100px; margin: 0 auto; padding: 60px 20px; }
-        .section-title { font-size: 2rem; color: #f0f6fc; margin-bottom: 40px; text-align: center; font-weight: 700; }
+
+        /* Container & Sections */
+        .container { max-width: 1200px; margin: 0 auto; padding: 80px 20px; }
+        .section-title { font-size: 2.3rem; color: #f0f6fc; margin-bottom: 15px; text-align: center; font-weight: 900; }
+        .section-subtitle { text-align: center; color: #8b949e; margin-bottom: 50px; font-size: 1.1rem; }
+        
         .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 25px; }
-        .card { background: #161b22; border: 1px solid #30363d; border-radius: 10px; padding: 30px; transition: transform 0.2s, border-color 0.2s; }
+        .card { background: #161b22; border: 1px solid #30363d; border-radius: 12px; padding: 30px; transition: transform 0.2s, border-color 0.2s; }
         .card:hover { transform: translateY(-5px); border-color: #58a6ff; }
         .card h3 { font-size: 1.5rem; color: #f0f6fc; margin-bottom: 12px; }
         .card p { color: #8b949e; font-size: 1rem; margin-bottom: 25px; }
         .badge { display: inline-block; background: #388bfd26; color: #58a6ff; padding: 4px 12px; border-radius: 20px; font-size: 0.85rem; margin-bottom: 15px; border: 1px solid #1f6feb66; font-weight: 600; }
-        footer { text-align: center; padding: 40px 20px; border-top: 1px solid #30363d; color: #8b949e; font-size: 0.95rem; background: #0d1117; }
+
+        /* About Section */
+        .about-box { background: #161b22; border: 1px solid #30363d; border-radius: 12px; padding: 40px; margin-top: 20px; }
+        .about-box p { font-size: 1.15rem; color: #c9d1d9; margin-bottom: 20px; text-align: justify; }
+
+        /* Footer */
+        footer { text-align: center; padding: 50px 20px; border-top: 1px solid #30363d; color: #8b949e; font-size: 1rem; background: #161b22; }
     </style>
 </head>
 <body>
+
+    <!-- Navbar -->
+    <nav>
+        <a href="#" class="logo">نجيب عارف المقرمي</a>
+        <ul class="nav-links">
+            <li><a href="#about">من نحن / نبذة</a></li>
+            <li><a href="#repos">المستودعات</a></li>
+            <li><a href="#projects">المشاريع</a></li>
+            <li><a href="#tools">الأدوات والموارد</a></li>
+            <li><a href="#companies">الشركات والمؤسسات</a></li>
+            <li><a href="#apps">التطبيقات</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
     <div class="hero">
-        <h1>مرحباً بكم في بوابة Gemini Najeeb</h1>
-        <p>المنصة والموقع التعريفي الرسمي لنظام الذكاء الاصطناعي ومستودعات مشاريع <strong>Najeeb AI</strong> المتقدمة.</p>
+        <h1>نجيب عارف عبدالله غالب المقرمي</h1>
+        <h2>مطور أنظمة، مهندس ذكاء اصطناعي ومبتكر تقني</h2>
+        <p>الموقع الرسمي والبوابة المركزية الشاملة لأعمالي ومشاريعي ومستودعاتي التقنية وابتكارات الذكاء الاصطناعي (Najeeb AI & Gemini Najeeb).</p>
         <div class="hero-btns">
-            <a href="#repos" class="btn-primary">استعراض المشاريع والمستودعات</a>
-            <a href="https://github.com/najeeb0almaqrami" target="_blank" class="btn-secondary">حسابي على GitHub</a>
+            <a href="#about" class="btn-primary">تعرف عليّ</a>
+            <a href="#repos" class="btn-secondary">استعراض المستودعات</a>
+            <a href="https://github.com/najeeb0almaqrami" target="_blank" class="btn-primary">حساب GitHub</a>
         </div>
     </div>
 
+    <!-- About Section -->
+    <div class="container" id="about">
+        <h2 class="section-title">من نحن / نبذة تعريفية</h2>
+        <p class="section-subtitle">تعرف على السيرة المهنية والرؤية التقنية</p>
+        <div class="about-box">
+            <p>أنا <strong>نجيب عارف عبدالله غالب المقرمي</strong>، مهندس ومطور تقني متخصص في هندسة النمججة، الذكاء الاصطناعي، وتطوير الأنظمة المتقدمة. أعمل على ابتكار وتطوير الحلول البرمجية الذكية وأنظمة التشغيل التلقائي عبر أدوات وتقنيات سحابة جوجل (Google Cloud) ونظام الذكاء الاصطناعي Gemini.</p>
+            <p>تهدف هذه المنصة إلى توثيق وربط كافة المشاريع، المستودعات الخاصة، الأدوات البرمجية، والموارد التي تم إنشاؤها وتطويرها بعناية لخدمة قطاع الابتكار التقني وتطوير الأنظمة الذكية.</p>
+        </div>
+    </div>
+
+    <!-- Repositories Section -->
     <div class="container" id="repos">
-        <h2 class="section-title">المستودعات والمشاريع الخاصة</h2>
+        <h2 class="section-title">المستودعات البرمجية</h2>
+        <p class="section-subtitle">المستودعات الخاصة والمؤمنة على منصة GitHub</p>
         <div class="grid">
             <div class="card">
                 <span class="badge">المستودع الرئيسي</span>
                 <h3>Gemini Workspace</h3>
-                <p>مستودع إعدادات وقواعد وأدوات Gemini المركزية، يحتوي على كامل التكوينات الأساسية.</p>
+                <p>مستودع إعدادات وقواعد وأدوات Gemini المركزية والتكوينات المتقدمة.</p>
                 <a href="https://github.com/najeeb0almaqrami/gemini" class="btn-primary" target="_blank">زيارة المستودع</a>
             </div>
-
             <div class="card">
                 <span class="badge">أداة CLI</span>
                 <h3>Gemini CLI</h3>
-                <p>أداة سطر الأوامر والتكاملات الذكية لنظام Gemini، مصممة لأعلى كفاءة وسرعة أداء.</p>
+                <p>أداة سطر الأوامر والتكاملات الذكية لنظام Gemini والأوامر البرمجية.</p>
                 <a href="https://github.com/najeeb0almaqrami/gemini-cli" class="btn-primary" target="_blank">زيارة المستودع</a>
             </div>
-
             <div class="card">
                 <span class="badge">مشروع البرمجة</span>
-                <h3>Gemini Najeeb App</h3>
-                <p>الكود البرمجي الأساسي والتطبيقات المطورة وتكاملات النظم الذكية.</p>
+                <h3>Gemini Najeeb</h3>
+                <p>الكود البرمجي الأساسي والتطبيقات المطورة وتكاملات النظم الذكية الخاصة بي.</p>
                 <a href="https://github.com/najeeb0almaqrami/gemini-najeeb" class="btn-primary" target="_blank">زيارة المستودع</a>
             </div>
+            <div class="card">
+                <span class="badge">مستودع شخصي</span>
+                <h3>Najeeb Core</h3>
+                <p>مستودع الإدارة المركزية والبيانات الشخصية والبرمجيات الخاصة.</p>
+                <a href="https://github.com/najeeb0almaqrami/najeeb" class="btn-primary" target="_blank">زيارة المستودع</a>
+            </div>
+        </div>
+    </div>
 
+    <!-- Projects Section -->
+    <div class="container" id="projects">
+        <h2 class="section-title">المشاريع التقنية</h2>
+        <p class="section-subtitle">أبرز الابتكارات والمشاريع المنجزة</p>
+        <div class="grid">
+            <div class="card">
+                <span class="badge">منصة رقمية</span>
+                <h3>موقع لوحة التحكم الرسمية</h3>
+                <p>موقع ويب تفاعلي وبوابة رقمية متكاملة لربط كافة المشاريع عبر GitHub Pages.</p>
+                <a href="https://najeeb0almaqrami.github.io" class="btn-primary" target="_blank">زيارة الموقع</a>
+            </div>
+            <div class="card">
+                <span class="badge">أنظمة الذكاء الاصطناعي</span>
+                <h3>Najeeb AI & Gemini Integration</h3>
+                <p>منظومة متكاملة لربط مساعد الذكاء الاصطناعي بالبيئات المحلية والسحابية.</p>
+                <a href="https://github.com/najeeb0almaqrami/gemini" class="btn-primary" target="_blank">استعراض المشروع</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tools & Resources Section -->
+    <div class="container" id="tools">
+        <h2 class="section-title">الأدوات والموارد</h2>
+        <p class="section-subtitle">بيئات العمل وحزم التطوير والمهارات</p>
+        <div class="grid">
             <div class="card">
                 <span class="badge">بيئة العمل</span>
                 <h3>Antigravity Workspace</h3>
                 <p>أدوات وبيئة عمل Antigravity المتقدمة لتطوير الذكاء الاصطناعي والحوسبة.</p>
                 <a href="https://github.com/najeeb0almaqrami/antigravity" class="btn-primary" target="_blank">زيارة المستودع</a>
             </div>
-
             <div class="card">
                 <span class="badge">المهارات</span>
                 <h3>Gemini Skills</h3>
                 <p>حزم المهارات والقدرات الخاصة بالعميل الذكي ووحدات التحليل والبيانات.</p>
                 <a href="https://github.com/najeeb0almaqrami/gemini-skills" class="btn-primary" target="_blank">زيارة المستودع</a>
             </div>
-
             <div class="card">
                 <span class="badge">النسخ الاحتياطي</span>
                 <h3>Google Modules Backup</h3>
@@ -84,8 +163,48 @@
         </div>
     </div>
 
+    <!-- Companies & Institutions Section -->
+    <div class="container" id="companies">
+        <h2 class="section-title">الشركات والمؤسسات</h2>
+        <p class="section-subtitle">الشركاء والجهات والكيانات التقنية المرتبطة</p>
+        <div class="grid">
+            <div class="card">
+                <span class="badge">كيان تقني</span>
+                <h3>Najeeb AI Labs</h3>
+                <p>مختبرات الأبحاث والتطوير الذكي والحلول التقنية المتقدمة.</p>
+            </div>
+            <div class="card">
+                <span class="badge">شراكة سحابية</span>
+                <h3>Google Cloud & Gemini Ecosystem</h3>
+                <p>الاعتماد على بنية سحابة جوجل وأدوات الذكاء الاصطناعي العالمية.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Applications Section -->
+    <div class="container" id="apps">
+        <h2 class="section-title">التطبيقات والأنظمة</h2>
+        <p class="section-subtitle">التطبيقات البرمجية الجاهزة للاستخدام</p>
+        <div class="grid">
+            <div class="card">
+                <span class="badge">تطبيق CLI</span>
+                <h3>Gemini CLI Manager</h3>
+                <p>نظام تشغيل وإدارة الأوامر الذكية عبر سطر الأوامر.</p>
+                <a href="https://github.com/najeeb0almaqrami/gemini-cli" class="btn-primary" target="_blank">استعراض التطبيق</a>
+            </div>
+            <div class="card">
+                <span class="badge">لوحة تحكم</span>
+                <h3>Web Dashboard App</h3>
+                <p>لوحة تحكم مركزية تفاعلية لعرض ومراقبة حالة المستودعات والأنظمة.</p>
+                <a href="https://najeeb0almaqrami.github.io" class="btn-primary" target="_blank">فتح التطبيق</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
     <footer>
-        <p>© 2026 Gemini Najeeb & Najeeb AI. جميع الحقوق محفوظة.</p>
+        <p>© 2026 نجيب عارف عبدالله غالب المقرمي (Najeeb AI & Gemini Najeeb). جميع الحقوق محفوظة.</p>
     </footer>
+
 </body>
 </html>
