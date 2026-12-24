@@ -3,80 +3,89 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>لوحة تحكم Gemini Najeeb | Najeeb AI Dashboard</title>
+    <title>Gemini Najeeb | Najeeb AI & Dashboard</title>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
-        body { background: #0d1117; color: #c9d1d9; line-height: 1.6; padding: 20px; }
-        .container { max-width: 1000px; margin: 40px auto; background: #161b22; border: 1px solid #30363d; border-radius: 12px; padding: 40px; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
-        header { text-align: center; margin-bottom: 40px; border-bottom: 1px solid #30363d; padding-bottom: 20px; }
-        h1 { font-size: 2.5rem; color: #58a6ff; margin-bottom: 10px; }
-        p.subtitle { color: #8b949e; font-size: 1.1rem; }
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 30px; }
-        .card { background: #21262d; border: 1px solid #30363d; border-radius: 8px; padding: 25px; transition: transform 0.2s, border-color 0.2s; }
+        body { background: #0d1117; color: #c9d1d9; line-height: 1.7; }
+        .hero { background: linear-gradient(135deg, #161b22 0%, #1f242c 100%); border-bottom: 1px solid #30363d; padding: 90px 20px; text-align: center; }
+        .hero h1 { font-size: 3rem; color: #58a6ff; margin-bottom: 15px; font-weight: 900; }
+        .hero p { font-size: 1.25rem; color: #8b949e; max-width: 700px; margin: 0 auto 30px auto; }
+        .hero-btns { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; }
+        .btn-primary { background: #238636; color: #fff; padding: 12px 28px; border-radius: 6px; text-decoration: none; font-weight: 700; transition: background 0.2s; display: inline-block; }
+        .btn-primary:hover { background: #2ea043; }
+        .btn-secondary { background: #21262d; color: #c9d1d9; border: 1px solid #30363d; padding: 12px 28px; border-radius: 6px; text-decoration: none; font-weight: 700; transition: background 0.2s; display: inline-block; }
+        .btn-secondary:hover { background: #30363d; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 60px 20px; }
+        .section-title { font-size: 2rem; color: #f0f6fc; margin-bottom: 40px; text-align: center; font-weight: 700; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 25px; }
+        .card { background: #161b22; border: 1px solid #30363d; border-radius: 10px; padding: 30px; transition: transform 0.2s, border-color 0.2s; }
         .card:hover { transform: translateY(-5px); border-color: #58a6ff; }
-        .card h3 { font-size: 1.4rem; color: #f0f6fc; margin-bottom: 10px; }
-        .card p { color: #8b949e; font-size: 0.95rem; margin-bottom: 20px; }
-        .btn { display: inline-block; background: #238636; color: #fff; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-weight: 600; transition: background 0.2s; }
-        .btn:hover { background: #2ea043; }
-        .badge { display: inline-block; background: #388bfd26; color: #58a6ff; padding: 4px 10px; border-radius: 20px; font-size: 0.8rem; margin-bottom: 15px; border: 1px solid #1f6feb66; }
-        footer { text-align: center; margin-top: 50px; font-size: 0.9rem; color: #8b949e; border-top: 1px solid #30363d; padding-top: 20px; }
+        .card h3 { font-size: 1.5rem; color: #f0f6fc; margin-bottom: 12px; }
+        .card p { color: #8b949e; font-size: 1rem; margin-bottom: 25px; }
+        .badge { display: inline-block; background: #388bfd26; color: #58a6ff; padding: 4px 12px; border-radius: 20px; font-size: 0.85rem; margin-bottom: 15px; border: 1px solid #1f6feb66; font-weight: 600; }
+        footer { text-align: center; padding: 40px 20px; border-top: 1px solid #30363d; color: #8b949e; font-size: 0.95rem; background: #0d1117; }
     </style>
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1>لوحة تحكم Gemini Najeeb</h1>
-            <p class="subtitle">مرحباً بك في لوحة التحكم المركزية ومستودعات مشاريع الذكاء الاصطناعي الخاصة بـ Najeeb AI</p>
-        </header>
+    <div class="hero">
+        <h1>مرحباً بكم في بوابة Gemini Najeeb</h1>
+        <p>المنصة والموقع التعريفي الرسمي لنظام الذكاء الاصطناعي ومستودعات مشاريع <strong>Najeeb AI</strong> المتقدمة.</p>
+        <div class="hero-btns">
+            <a href="#repos" class="btn-primary">استعراض المشاريع والمستودعات</a>
+            <a href="https://github.com/najeeb0almaqrami" target="_blank" class="btn-secondary">حسابي على GitHub</a>
+        </div>
+    </div>
 
+    <div class="container" id="repos">
+        <h2 class="section-title">المستودعات والمشاريع الخاصة</h2>
         <div class="grid">
             <div class="card">
-                <span class="badge">مستودع رئيسي</span>
+                <span class="badge">المستودع الرئيسي</span>
                 <h3>Gemini Workspace</h3>
-                <p>مستودع إعدادات وقواعد وأدوات Gemini المركزية.</p>
-                <a href="https://github.com/najeeb0almaqrami/gemini" class="btn" target="_blank">استعراض المستودع</a>
+                <p>مستودع إعدادات وقواعد وأدوات Gemini المركزية، يحتوي على كامل التكوينات الأساسية.</p>
+                <a href="https://github.com/najeeb0almaqrami/gemini" class="btn-primary" target="_blank">زيارة المستودع</a>
             </div>
 
             <div class="card">
                 <span class="badge">أداة CLI</span>
                 <h3>Gemini CLI</h3>
-                <p>أداة سطر الأوامر والتكاملات الذكية لنظام Gemini.</p>
-                <a href="https://github.com/najeeb0almaqrami/gemini-cli" class="btn" target="_blank">استعراض المستودع</a>
+                <p>أداة سطر الأوامر والتكاملات الذكية لنظام Gemini، مصممة لأعلى كفاءة وسرعة أداء.</p>
+                <a href="https://github.com/najeeb0almaqrami/gemini-cli" class="btn-primary" target="_blank">زيارة المستودع</a>
             </div>
 
             <div class="card">
                 <span class="badge">مشروع البرمجة</span>
                 <h3>Gemini Najeeb App</h3>
-                <p>الكود البرمجي الأساسي والتطبيقات المطورة.</p>
-                <a href="https://github.com/najeeb0almaqrami/gemini-najeeb" class="btn" target="_blank">استعراض المستودع</a>
+                <p>الكود البرمجي الأساسي والتطبيقات المطورة وتكاملات النظم الذكية.</p>
+                <a href="https://github.com/najeeb0almaqrami/gemini-najeeb" class="btn-primary" target="_blank">زيارة المستودع</a>
             </div>
 
             <div class="card">
                 <span class="badge">بيئة العمل</span>
                 <h3>Antigravity Workspace</h3>
-                <p>أدوات وبيئة عمل Antigravity المتقدمة.</p>
-                <a href="https://github.com/najeeb0almaqrami/antigravity" class="btn" target="_blank">استعراض المستودع</a>
+                <p>أدوات وبيئة عمل Antigravity المتقدمة لتطوير الذكاء الاصطناعي والحوسبة.</p>
+                <a href="https://github.com/najeeb0almaqrami/antigravity" class="btn-primary" target="_blank">زيارة المستودع</a>
             </div>
 
             <div class="card">
                 <span class="badge">المهارات</span>
                 <h3>Gemini Skills</h3>
-                <p>حزم المهارات والقدرات الخاصة بالعميل الذكي.</p>
-                <a href="https://github.com/najeeb0almaqrami/gemini-skills" class="btn" target="_blank">استعراض المستودع</a>
+                <p>حزم المهارات والقدرات الخاصة بالعميل الذكي ووحدات التحليل والبيانات.</p>
+                <a href="https://github.com/najeeb0almaqrami/gemini-skills" class="btn-primary" target="_blank">زيارة المستودع</a>
             </div>
 
             <div class="card">
                 <span class="badge">النسخ الاحتياطي</span>
                 <h3>Google Modules Backup</h3>
-                <p>نسخة احتياطية من وحدات وإعدادات جوجل.</p>
-                <a href="https://github.com/najeeb0almaqrami/google-modules-backup" class="btn" target="_blank">استعراض المستودع</a>
+                <p>نسخة احتياطية آمنة من وحدات وإعدادات جوجل وأدوات النظام المساعدة.</p>
+                <a href="https://github.com/najeeb0almaqrami/google-modules-backup" class="btn-primary" target="_blank">زيارة المستودع</a>
             </div>
         </div>
-
-        <footer>
-            <p>© 2026 Najeeb AI & Gemini Najeeb. جميع الحقوق محفوظة.</p>
-        </footer>
     </div>
+
+    <footer>
+        <p>© 2026 Gemini Najeeb & Najeeb AI. جميع الحقوق محفوظة.</p>
+    </footer>
 </body>
 </html>
